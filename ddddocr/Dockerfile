@@ -4,10 +4,18 @@ WORKDIR /app
 
 ENV DDDDOCR_COMMIT=bdb2cb0faec5f0f44234e082ba04295f2cb42e0d
 
-RUN apt-get update && apt-get install -y --no-install-recommends git && \
-    pip install --no-cache-dir git+https://github.com/sml2h3/ddddocr.git@${DDDDOCR_COMMIT} && \
-    apt-get purge -y git && apt-get autoremove -y && \
-    rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender-dev \
+    libgl1-mesa-glx \
+    && pip install --no-cache-dir opencv-python-headless \
+    && pip install --no-cache-dir git+https://github.com/sml2h3/ddddocr.git@${DDDDOCR_COMMIT} \
+    && apt-get purge -y git \
+    && apt-get autoremove -y \
+    && rm -rf /var/lib/apt/lists/*
 
 EXPOSE 8000
 
