@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxrender-dev \
     libgl1 \
     && pip install --no-cache-dir opencv-python-headless \
-    && pip install --no-cache-dir "git+https://github.com/sml2h3/ddddocr.git@${DDDDOCR_COMMIT}#egg=ddddocr[api]" \
+    && pip install --no-cache-dir "ddddocr[api] @ git+https://github.com/sml2h3/ddddocr.git@${DDDDOCR_COMMIT}" \
     && apt-get purge -y git \
     && apt-get autoremove -y \
     && rm -rf /var/lib/apt/lists/*
