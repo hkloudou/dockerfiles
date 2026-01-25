@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libsm6 \
     libxext6 \
     libxrender-dev \
-    libgl1-mesa-glx \
+    libgl1 \
     && pip install --no-cache-dir opencv-python-headless \
     && pip install --no-cache-dir git+https://github.com/sml2h3/ddddocr.git@${DDDDOCR_COMMIT} \
     && apt-get purge -y git \
