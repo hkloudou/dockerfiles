@@ -6,6 +6,7 @@ ENV DDDDOCR_COMMIT=bdb2cb0faec5f0f44234e082ba04295f2cb42e0d
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
+    curl \
     libglib2.0-0 \
     libsm6 \
     libxext6 \
